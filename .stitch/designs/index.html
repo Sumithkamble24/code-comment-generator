@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Comment.ai - Premium AI Code Documentation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3c83f6",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#09090b",
+                        "surface-dark": "#18181b",
+                        "border-dark": "#27272a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-effect {
+            background: rgba(24, 24, 27, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(39, 39, 42, 0.5);
+        }
+        .code-glow {
+            text-shadow: 0 0 15px rgba(60, 131, 246, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between px-8 py-4 border-b border-border-dark bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(60,131,246,0.5)]">
+<span class="material-symbols-outlined text-white text-xl">auto_awesome</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-white">Comment<span class="text-primary">.ai</span></h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="hover:text-primary transition-colors" href="#">History</a>
+<a class="hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+<div class="h-6 w-px bg-border-dark"></div>
+<button class="flex min-w-[140px] items-center gap-2 justify-center rounded-lg h-10 px-5 bg-primary text-white text-sm font-semibold shadow-[0_0_20px_rgba(60,131,246,0.4)] hover:bg-primary/90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">bolt</span>
+<span>Generate Comments</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace Container -->
+<main class="flex-1 flex flex-col p-6 gap-6 overflow-hidden max-w-[1600px] mx-auto w-full">
+<!-- Editor Tabs/Header -->
+<div class="flex items-center justify-between">
+<div class="flex bg-surface-dark rounded-lg p-1 border border-border-dark">
+<button class="px-4 py-1.5 text-sm font-medium rounded-md bg-primary/10 text-primary border border-primary/20">
+                    main.py
+                </button>
+<button class="px-4 py-1.5 text-sm font-medium rounded-md text-slate-400 hover:text-slate-200">
+                    utils.py
+                </button>
+<button class="px-4 py-1.5 text-sm font-medium rounded-md text-slate-400 hover:text-slate-200">
+                    models.py
+                </button>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs text-slate-500 font-mono">Python 3.10</span>
+<div class="flex gap-1">
+<button class="p-2 rounded-md hover:bg-surface-dark text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+<button class="p-2 rounded-md hover:bg-surface-dark text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+</button>
+<button class="p-2 rounded-md hover:bg-surface-dark text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Split View Workspace -->
+<div class="flex-1 flex gap-6 min-h-0">
+<!-- Left Panel: Raw Code Editor -->
+<div class="flex-1 flex flex-col rounded-xl border border-border-dark bg-surface-dark overflow-hidden group shadow-2xl">
+<div class="flex items-center justify-between px-4 py-3 bg-background-dark/40 border-b border-border-dark">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">code</span>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500">Raw Python Code</span>
+</div>
+<span class="text-[10px] text-primary/60 font-mono">EDITABLE</span>
+</div>
+<div class="flex-1 relative font-mono text-sm overflow-hidden flex">
+<!-- Line Numbers -->
+<div class="w-12 py-4 flex flex-col items-center text-slate-600 bg-background-dark/20 border-r border-border-dark/50 select-none">
+<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+</div>
+<!-- Editor Area -->
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 p-4 text-slate-300 resize-none font-mono custom-scrollbar leading-relaxed" spellcheck="false">import math
+
+def calculate_area(radius):
+    if radius &lt; 0:
+        raise ValueError("Radius cannot be negative")
+    
+    area = math.pi * radius ** 2
+    return area
+
+# Example usage
+print(calculate_area(5))</textarea>
+</div>
+</div>
+<!-- Right Panel: Commented AI Output -->
+<div class="flex-1 flex flex-col rounded-xl border border-primary/20 bg-background-dark overflow-hidden shadow-[0_0_40px_rgba(60,131,246,0.05)]">
+<div class="flex items-center justify-between px-4 py-3 bg-primary/5 border-b border-primary/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">auto_fix_high</span>
+<span class="text-xs font-bold uppercase tracking-widest text-primary">Commented Output</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-2 bg-emerald-500 rounded-full animate-pulse"></div>
+<span class="text-[10px] text-emerald-500 font-mono">AI OPTIMIZED</span>
+</div>
+</div>
+<div class="flex-1 font-mono text-sm p-4 overflow-y-auto custom-scrollbar leading-relaxed whitespace-pre bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent">
+<span class="text-blue-400">import</span> math
+
+<span class="text-blue-400">def</span> <span class="text-yellow-200">calculate_area</span>(radius):
+    <span class="text-slate-500 italic">"""
+    Calculates the area of a circle given its radius.
+    
+    Args:
+        radius (float): The radius of the circle.
+    Returns:
+        float: The calculated area.
+    Raises:
+        ValueError: If radius is less than zero.
+    """</span>
+<span class="text-emerald-500/80"># Validate input to ensure non-negative radius</span>
+<span class="text-blue-400">if</span> radius &lt; <span class="text-orange-300">0</span>:
+        <span class="text-blue-400">raise</span> <span class="text-yellow-200">ValueError</span>(<span class="text-emerald-400">"Radius cannot be negative"</span>)
+    
+    <span class="text-emerald-500/80"># Use math.pi for high precision area calculation</span>
+    area = math.pi * radius ** <span class="text-orange-300">2</span>
+<span class="text-blue-400">return</span> area
+
+<span class="text-emerald-500/80"># Log the result of a sample calculation to console</span>
+<span class="text-yellow-200">print</span>(calculate_area(<span class="text-orange-300">5</span>))</div>
+<!-- Bottom Action Bar for Right Panel -->
+<div class="p-3 border-t border-border-dark bg-surface-dark/50 flex justify-end gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors">
+                        Apply Changes
+                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold bg-primary text-white hover:bg-primary/90 transition-colors">
+                        Copy Result
+                    </button>
+</div>
+</div>
+</div>
+<!-- Utility Footer / Status Bar -->
+<footer class="flex items-center justify-between px-2 text-[10px] text-slate-500 font-mono uppercase tracking-[0.2em]">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">sync</span> Connected to GPT-4o</span>
+<span>Latency: 240ms</span>
+</div>
+<div class="flex items-center gap-4">
+<span>UTF-8</span>
+<span class="text-primary font-bold">Line 4, Column 12</span>
+</div>
+</footer>
+</main>
+</body></html>

@@ -1,0 +1,26 @@
+{
+    "name": "projects/12285373638839697628",
+    "projectId": "12285373638839697628",
+    "title": "Code Comment Generator",
+    "visibility": "PRIVATE",
+    "projectType": "PROJECT_DESIGN",
+    "origin": "STITCH",
+    "deviceType": "DESKTOP",
+    "designTheme": {
+        "colorMode": "DARK",
+        "font": "INTER",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#3c83f6",
+        "saturation": 3
+    },
+    "screens": {
+        "index": {
+            "id": "f0200ed716f74044a2cbd28e2f5a23bd",
+            "sourceScreen": "projects/12285373638839697628/screens/f0200ed716f74044a2cbd28e2f5a23bd",
+            "x": 0,
+            "y": 0,
+            "width": 2560,
+            "height": 2048
+        }
+    }
+}
